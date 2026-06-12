@@ -1,0 +1,11 @@
+[Unit]
+Description=Audit Logger - Komut Kayit Servisi
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash -c 'echo "$(date "+%Y-%m-%d %H:%M:%S") | SISTEM | Audit Logger servisi baslatildi" >> /var/log/audit-logger/komut_kayit.log'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
